@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Computer Expert System | Professional Suite</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --brand-primary: #6366f1;
+        --brand-dark: #1e1b4b;
+        --bg-main: #fcfcfd;
+        --text-dark: #0f172a;
+        --text-muted: #64748b;
+        --success: #10b981;
+        --card-shadow:
+          0 10px 25px -5px rgba(0, 0, 0, 0.04),
+          0 8px 10px -6px rgba(0, 0, 0, 0.04);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: var(--bg-main);
+        color: var(--text-dark);
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* Navbar Style */
+      nav {
+        background: white;
+        padding: 15px 10%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #f1f5f9;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .logo {
+        font-weight: 800;
+        font-size: 20px;
+        color: var(--brand-primary);
+        letter-spacing: -0.5px;
+      }
+
+      /* Hero Section */
+      header {
+        background: var(--brand-dark);
+        color: white;
+        padding: 80px 20px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      header::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+        opacity: 0.1;
+      }
+
+      header h1 {
+        font-size: 36px;
+        margin: 0;
+        font-weight: 800;
+      }
+
+      header p {
+        color: #94a3b8;
+        font-size: 18px;
+        max-width: 600px;
+        margin: 15px auto 0;
+      }
+
+      .user-badge {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 8px 16px;
+        border-radius: 100px;
+        font-size: 13px;
+        margin-top: 25px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      /* Main Content */
+      .main-wrapper {
+        max-width: 1000px;
+        width: 90%;
+        margin: -40px auto 60px;
+        z-index: 10;
+      }
+
+      .glass-card {
+        background: white;
+        padding: 40px;
+        border-radius: 24px;
+        box-shadow: var(--card-shadow);
+        border: 1px solid #f1f5f9;
+      }
+
+      .section-header {
+        margin-bottom: 30px;
+      }
+
+      .section-header h2 {
+        font-size: 22px;
+        margin: 0;
+        color: var(--text-dark);
+      }
+
+      /* Gejala Cards Grid */
+      .gejala-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 16px;
+        margin-bottom: 40px;
+      }
+
+      .gejala-item {
+        background: #f8fafc;
+        border: 2px solid #f1f5f9;
+        padding: 20px;
+        border-radius: 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: flex-start;
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+      }
+
+      .gejala-item:hover {
+        border-color: #e2e8f0;
+        background: #f1f5f9;
+        transform: translateY(-2px);
+      }
+
+      .gejala-item input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        margin-top: 3px;
+        margin-right: 15px;
+        cursor: pointer;
+        accent-color: var(--brand-primary);
+      }
+
+      .gejala-item.selected {
+        background: #eef2ff;
+        border-color: var(--brand-primary);
+      }
+
+      .gejala-item strong {
+        display: block;
+        color: var(--brand-primary);
+        font-size: 14px;
+        margin-bottom: 4px;
+      }
+
+      .gejala-item span {
+        font-size: 15px;
+        color: var(--text-dark);
+        font-weight: 500;
+      }
+
+      /* Diagnostic Button */
+      .action-zone {
+        border-top: 1px solid #f1f5f9;
+        padding-top: 30px;
+        text-align: center;
+      }
+
+      .btn-primary {
+        background: var(--brand-primary);
+        color: white;
+        border: none;
+        padding: 18px 48px;
+        border-radius: 14px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn-primary:hover {
+        background: var(--brand-dark);
+        box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+      }
+
+      /* Loading State */
+      #loading {
+        display: none;
+        margin-top: 40px;
+        text-align: center;
+      }
+
+      .loader-bar {
+        width: 200px;
+        height: 6px;
+        background: #f1f5f9;
+        border-radius: 10px;
+        margin: 15px auto;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .loader-progress {
+        width: 0%;
+        height: 100%;
+        background: var(--brand-primary);
+        position: absolute;
+        animation: progressAnim 1.5s infinite;
+      }
+
+      @keyframes progressAnim {
+        0% {
+          width: 0%;
+          left: 0;
+        }
+        50% {
+          width: 100%;
+          left: 0;
+        }
+        100% {
+          width: 0%;
+          left: 100%;
+        }
+      }
+
+      /* Result Box */
+      #result {
+        display: none;
+        margin-top: 40px;
+        padding: 30px;
+        border-radius: 20px;
+        background: #f0fdf4;
+        border: 1px solid #dcfce7;
+        text-align: center;
+        animation: slideUp 0.6s ease-out;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .result-title {
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--success);
+        margin-bottom: 10px;
+      }
+
+      .result-value {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--brand-dark);
+      }
+
+      footer {
+        margin-top: auto;
+        padding: 40px 20px;
+        text-align: center;
+        border-top: 1px solid #f1f5f9;
+        color: var(--text-muted);
+        font-size: 14px;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .gejala-grid {
+          grid-template-columns: 1fr;
+        }
+        header h1 {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">TECH-DIAGNOSE v2.0</div>
+      <div style="font-size: 12px; font-weight: 600; color: var(--text-muted)">
+        UNAI COMPUTER SCIENCE
+      </div>
+    </nav>
+
+    <header>
+      <h1>AI Diagnostic Engine</h1>
+      <p>
+        Sistem pakar berbasis Forward Chaining untuk analisis kerusakan hardware
+        secara presisi.
+      </p>
+      <div class="user-badge">
+        👨‍💻 By-<strong> Paul Andrew Gerado Pasaribu </strong> — 2381022
+      </div>
+    </header>
+
+    <div class="main-wrapper">
+      <div class="glass-card">
+        <div class="section-header">
+          <h2>Input Gejala Perangkat</h2>
+          <p style="color: var(--text-muted); margin-top: 5px">
+            Pilih satu atau beberapa gejala yang teramati pada unit.
+          </p>
+        </div>
+
+        <div class="gejala-grid" id="gejalaList"></div>
+
+        <div class="action-zone">
+          <button class="btn-primary" onclick="prosesDiagnosa()">
+            Mulai Analisis Sistem
+          </button>
+
+          <div id="loading">
+            <div class="loader-bar"><div class="loader-progress"></div></div>
+            <p style="font-size: 14px; font-weight: 600">
+              Sinkronisasi dengan basis pengetahuan...
+            </p>
+          </div>
+
+          <div id="result"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      &copy; 2026 Universitas Advent Indonesia. All rights reserved.
+    </footer>
+
+    <script>
+      const gejalaData = {
+        B1: "Tidak ada gambar di monitor",
+        B2: "Garis horizontal/vertikal di monitor",
+        B3: "Tidak ada tampilan BIOS",
+        B4: "Muncul pesan error BIOS",
+        B5: "Alarm BIOS berbunyi",
+        B6: "Suara aneh pada HDD",
+        B7: "Sering crash saat aplikasi",
+        B8: "Scandisk saat booting",
+        B9: "Error saat menjalankan game",
+        B10: "Driver tidak terdeteksi",
+        B11: "Restart otomatis",
+        B12: "Blue screen",
+        B13: "Suara tidak keluar",
+        B14: "Error aplikasi audio",
+        B15: "Error saat load HDD",
+        B16: "Tidak ada tanda perangkat hidup",
+        B17: "Mati mendadak",
+        B18: "Kekurangan virtual memory",
+        B19: "Lambat respon",
+        B20: "Grafis berat",
+        B21: "Device tidak terdeteksi BIOS",
+        B22: "Deteksi BIOS salah",
+        B23: "Sebagian perangkat tidak bekerja",
+        B24: "Keyboard error",
+        B25: "Mouse tidak respon",
+      };
+
+      const rules = [
+        { gejala: ["B1", "B2"], hasil: "Monitor Rusak" },
+        { gejala: ["B3", "B4", "B5", "B11", "B12"], hasil: "Memori Rusak" },
+        { gejala: ["B6", "B7", "B8", "B10", "B21", "B22"], hasil: "HDD Rusak" },
+        {
+          gejala: ["B1", "B3", "B5", "B9", "B10", "B12", "B13"],
+          hasil: "VGA Rusak",
+        },
+        { gejala: ["B10", "B13", "B14"], hasil: "Sound Card Rusak" },
+        { gejala: ["B11", "B15"], hasil: "OS Bermasalah" },
+        { gejala: ["B7", "B12"], hasil: "Aplikasi Rusak" },
+        { gejala: ["B16", "B17"], hasil: "PSU Rusak" },
+        { gejala: ["B1", "B3", "B4", "B5"], hasil: "Processor Rusak" },
+        { gejala: ["B18", "B19"], hasil: "Memory Kurang" },
+        { gejala: ["B9", "B20"], hasil: "VGA Kurang" },
+        { gejala: ["B19"], hasil: "Processor Lemah" },
+        { gejala: ["B21"], hasil: "Kabel IDE Rusak" },
+        { gejala: ["B5", "B23"], hasil: "Daya PSU Kurang" },
+        { gejala: ["B10"], hasil: "USB Rusak" },
+        { gejala: ["B10", "B24"], hasil: "Keyboard Rusak" },
+        { gejala: ["B10", "B25"], hasil: "Mouse Rusak" },
+      ];
+
+      // Render Gejala with interactive selection
+      const container = document.getElementById("gejalaList");
+      for (let key in gejalaData) {
+        const item = document.createElement("div");
+        item.className = "gejala-item";
+        item.innerHTML = `
+          <input type="checkbox" value="${key}" id="cb-${key}">
+          <div onclick="toggleCheck('${key}')">
+            <strong>${key}</strong>
+            <span>${gejalaData[key]}</span>
+          </div>
+        `;
+        // Handle visual click on the card
+        item.onclick = (e) => {
+          if (e.target.tagName !== "INPUT") {
+            const cb = item.querySelector("input");
+            cb.checked = !cb.checked;
+            item.classList.toggle("selected", cb.checked);
+          } else {
+            item.classList.toggle("selected", e.target.checked);
+          }
+        };
+        container.appendChild(item);
+      }
+
+      function prosesDiagnosa() {
+        const selected = Array.from(
+          document.querySelectorAll("input:checked"),
+        ).map((cb) => cb.value);
+        const resultDiv = document.getElementById("result");
+        const loading = document.getElementById("loading");
+
+        if (selected.length === 0) {
+          alert(
+            "Harap pilih minimal satu gejala untuk memulai proses diagnosa.",
+          );
+          return;
+        }
+
+        resultDiv.style.display = "none";
+        loading.style.display = "block";
+
+        // Simulasi "Thinking Time" AI
+        setTimeout(() => {
+          let diagnosis = "Diagnosis Tidak Ditemukan";
+
+          for (let rule of rules) {
+            const match = rule.gejala.every((g) => selected.includes(g));
+            if (match) {
+              diagnosis = rule.hasil;
+              break;
+            }
+          }
+
+          loading.style.display = "none";
+          resultDiv.style.display = "block";
+          resultDiv.innerHTML = `
+            <div class="result-title">Hasil Analisis Diagnostik</div>
+            <div class="result-value">${diagnosis}</div>
+            <p style="color: var(--text-muted); font-size: 14px; margin-top: 15px;">
+                Saran: Segera lakukan pemeriksaan fisik pada komponen terkait atau hubungi teknisi profesional.
+            </p>
+          `;
+        }, 1800);
+      }
+    </script>
+  </body>
+</html>
